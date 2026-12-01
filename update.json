@@ -1,0 +1,11 @@
+{
+  "revision": 1,
+  "version": "1.0.0-beta1",
+  "notes": "Initial TiviMate Manager beta release. Universal Skin HD, FHD and WQHD. Python 2.7 and Python 3. Crash log management and optimized performance.",
+  "packages": {
+    "ipk": {
+      "url": "https://raw.githubusercontent.com/opesboy/TiviMateManager/main/enigma2-plugin-extensions-tivimatemanager_1.0.0-beta1_all.ipk",
+      "sha256": "7ee369cabcdcde91f2bfd34b71b49f82575540cc653f28bb8dbcfa4c9f7d86f1"
+    }
+  }
+}
