@@ -1,15 +1,15 @@
 {
-  "revision": 4,
-  "version": "1.0.0-beta4",
-  "notes": "Beta 4 - Automatic update notification test release. No other functional changes.",
+  "revision": 5,
+  "version": "1.0.0-beta5",
+  "notes": "Beta 5 - Expanded receiver management tools, Hotkey settings, native EPG and bouquet management, improved crash logs, direct Boot Manager access, Factory Reset dashboard shortcut and Designed by opesboy credit.",
   "packages": {
-    "deb": {
-      "url": "https://raw.githubusercontent.com/opesboy/TiviMateManager/main/enigma2-plugin-extensions-tivimatemanager_1.0.0-beta4_all.deb",
-      "sha256": "ea37dc9092bc41d0223a037c16a099f451d962e0ffe2c94d28cfb964ef3dabc4"
-    },
     "ipk": {
-      "url": "https://raw.githubusercontent.com/opesboy/TiviMateManager/main/enigma2-plugin-extensions-tivimatemanager_1.0.0-beta4_all.ipk",
-      "sha256": "ea37dc9092bc41d0223a037c16a099f451d962e0ffe2c94d28cfb964ef3dabc4"
+      "url": "https://raw.githubusercontent.com/opesboy/TiviMateManager/main/enigma2-plugin-extensions-tivimatemanager_1.0.0-beta5_all.ipk",
+      "sha256": "e18168f79fb1b7e7f8383c21b84b07f0d61d788d80ce10f44bbe169bde7f3977"
+    },
+    "deb": {
+      "url": "https://raw.githubusercontent.com/opesboy/TiviMateManager/main/enigma2-plugin-extensions-tivimatemanager_1.0.0-beta5_all.deb",
+      "sha256": "e18168f79fb1b7e7f8383c21b84b07f0d61d788d80ce10f44bbe169bde7f3977"
     }
   }
 }
