@@ -1,15 +1,15 @@
 {
-  "revision": 2,
-  "version": "1.0.0-beta2",
-  "notes": "Beta 2 - Online self-update verification release. Preserves universal adaptive skin and all Beta 1 features.",
+  "revision": 4,
+  "version": "1.0.0-beta4",
+  "notes": "Beta 4 - Automatic update notification test release. No other functional changes.",
   "packages": {
-    "ipk": {
-      "url": "https://raw.githubusercontent.com/opesboy/TiviMateManager/main/enigma2-plugin-extensions-tivimatemanager_1.0.0-beta2_all.ipk",
-      "sha256": "10b2d5c55984033847148db503ce92b17746d6c2512be29d19a019112222c851"
-    },
     "deb": {
-      "url": "https://raw.githubusercontent.com/opesboy/TiviMateManager/main/enigma2-plugin-extensions-tivimatemanager_1.0.0-beta2_all.deb",
-      "sha256": "10b2d5c55984033847148db503ce92b17746d6c2512be29d19a019112222c851"
+      "url": "https://raw.githubusercontent.com/opesboy/TiviMateManager/main/enigma2-plugin-extensions-tivimatemanager_1.0.0-beta4_all.deb",
+      "sha256": "ea37dc9092bc41d0223a037c16a099f451d962e0ffe2c94d28cfb964ef3dabc4"
+    },
+    "ipk": {
+      "url": "https://raw.githubusercontent.com/opesboy/TiviMateManager/main/enigma2-plugin-extensions-tivimatemanager_1.0.0-beta4_all.ipk",
+      "sha256": "ea37dc9092bc41d0223a037c16a099f451d962e0ffe2c94d28cfb964ef3dabc4"
     }
   }
 }
