@@ -20,12 +20,12 @@ echo "======================================"
 [ "$(id -u)" = 0 ] || fail 'Run as root.'
 
 # Detect package manager
-if command -v opkg >/dev/null 2>&1; then
-    PM=opkg
-    EXT=ipk
-elif command -v dpkg >/dev/null 2>&1; then
+if command -v dpkg >/dev/null 2>&1; then
     PM=dpkg
     EXT=deb
+elif command -v opkg >/dev/null 2>&1; then
+    PM=opkg
+    EXT=ipk
 else
     fail 'Unsupported package manager.'
 fi
@@ -138,10 +138,10 @@ PYCODE
 # Install or reinstall package
 echo "[INFO] Installing TiviMate Manager..."
 
-if [ "$PM" = opkg ]; then
-    opkg install --force-reinstall "$PKG"
-else
+if [ "$PM" = dpkg ]; then
     dpkg -i "$PKG"
+else
+    opkg install --force-reinstall "$PKG"
 fi
 
 echo "======================================"
