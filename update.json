@@ -1,15 +1,15 @@
 {
-  "revision": 6,
-  "version": "1.0.0-beta6",
-  "notes": "Beta 6 - Expanded plugin and skin catalog, Image Feed download center, improved navigation and bug fixes.",
+  "revision": 7,
+  "version": "1.0.0-beta7",
+  "notes": "Beta 7 - Bundled trusted CA certificates to improve secure external plugin downloads on VTi and older Enigma2 images. SSL verification remains enabled. Includes all Beta 6 improvements.",
   "packages": {
     "ipk": {
-      "url": "https://raw.githubusercontent.com/opesboy/TiviMateManager/main/enigma2-plugin-extensions-tivimatemanager_1.0.0-beta6_all.ipk",
-      "sha256": "b8c250b01a3fd70eabcaacb3460ec60f788d98dfd0c8fcbb3ecbb3f65f59707d"
+      "url": "https://raw.githubusercontent.com/opesboy/TiviMateManager/main/enigma2-plugin-extensions-tivimatemanager_1.0.0-beta7_all.ipk",
+      "sha256": "15c582b17b2be2c5b8e1cc9e925dd487a8016b6824637226363b6711a8251d1b"
     },
     "deb": {
-      "url": "https://raw.githubusercontent.com/opesboy/TiviMateManager/main/enigma2-plugin-extensions-tivimatemanager_1.0.0-beta6_all.deb",
-      "sha256": "b8c250b01a3fd70eabcaacb3460ec60f788d98dfd0c8fcbb3ecbb3f65f59707d"
+      "url": "https://raw.githubusercontent.com/opesboy/TiviMateManager/main/enigma2-plugin-extensions-tivimatemanager_1.0.0-beta7_all.deb",
+      "sha256": "15c582b17b2be2c5b8e1cc9e925dd487a8016b6824637226363b6711a8251d1b"
     }
   }
 }
