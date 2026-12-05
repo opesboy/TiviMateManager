@@ -19,13 +19,13 @@ echo "======================================"
 
 [ "$(id -u)" = 0 ] || fail 'Run as root.'
 
-# Detect package manager
-if command -v dpkg >/dev/null 2>&1; then
-    PM=dpkg
-    EXT=deb
-elif command -v opkg >/dev/null 2>&1; then
+# Detect package manager (opkg first: some opkg images also ship dpkg tools)
+if command -v opkg >/dev/null 2>&1; then
     PM=opkg
     EXT=ipk
+elif command -v dpkg >/dev/null 2>&1; then
+    PM=dpkg
+    EXT=deb
 else
     fail 'Unsupported package manager.'
 fi
@@ -54,18 +54,35 @@ trap 'rm -rf "$TMP"' EXIT
 trap 'exit 1' HUP INT TERM
 
 # Download function
+# 1. verified wget / curl
+# 2. old images (outdated CA certificates): unverified fallback.
+#    The package is still checked against the SHA256 from update.json.
 fetch() {
+    rm -f "$2"
     if command -v wget >/dev/null 2>&1 && \
-       wget -O "$2" "$1"; then
+       wget -q -T 30 -O "$2" "$1" 2>/dev/null && [ -s "$2" ]; then
         return 0
     fi
 
     if command -v curl >/dev/null 2>&1 && \
-       curl -fL -o "$2" "$1"; then
+       curl -fsSL --connect-timeout 15 -o "$2" "$1" 2>/dev/null && [ -s "$2" ]; then
         return 0
     fi
 
-    fail 'Download failed.'
+    echo "[WARN] Certificate check failed (old CA certificates?), retrying without it..."
+
+    rm -f "$2"
+    if command -v wget >/dev/null 2>&1 && \
+       wget -q -T 30 --no-check-certificate -O "$2" "$1" && [ -s "$2" ]; then
+        return 0
+    fi
+
+    if command -v curl >/dev/null 2>&1 && \
+       curl -kfsSL --connect-timeout 15 -o "$2" "$1" && [ -s "$2" ]; then
+        return 0
+    fi
+
+    fail "Download failed: $1 (check internet connection and receiver date/time)"
 }
 
 # Download update information
@@ -85,6 +102,9 @@ with open(sys.argv[1]) as f:
 packages = data['packages']
 version = data['version']
 
+if not re.match(r'^[0-9][A-Za-z0-9.+~-]{0,63}$', version):
+    sys.exit('Invalid version')
+
 p = packages.get(sys.argv[2])
 
 if not p:
@@ -93,7 +113,9 @@ if not p:
 url = p['url']
 sha = p['sha256'].lower()
 
-if not url.startswith(sys.argv[3] + '/'):
+expected = (sys.argv[3] + '/enigma2-plugin-extensions-tivimatemanager_'
+            + version + '_all.' + sys.argv[2])
+if url != expected:
     sys.exit('Invalid package URL')
 
 if not re.match(r'^[0-9a-f]{64}$', sha):
@@ -126,10 +148,12 @@ echo "[INFO] Verifying package..."
 import sys
 import hashlib
 
+h = hashlib.sha256()
 with open(sys.argv[1], 'rb') as f:
-    actual = hashlib.sha256(f.read()).hexdigest()
+    for chunk in iter(lambda: f.read(65536), b''):
+        h.update(chunk)
 
-if actual != sys.argv[2]:
+if h.hexdigest() != sys.argv[2]:
     sys.exit('SHA256 verification failed')
 
 print('[OK] SHA256 verified')
@@ -139,7 +163,11 @@ PYCODE
 echo "[INFO] Installing TiviMate Manager..."
 
 if [ "$PM" = dpkg ]; then
-    dpkg -i "$PKG"
+    if ! dpkg -i "$PKG"; then
+        echo "[INFO] Resolving dependencies..."
+        apt-get update >/dev/null 2>&1 || true
+        apt-get -y -f install || fail 'Dependency installation failed.'
+    fi
 else
     opkg install --force-reinstall "$PKG"
 fi
