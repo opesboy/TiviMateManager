@@ -1,15 +1,15 @@
 {
-  "revision": 7,
-  "version": "1.0.0-beta7",
-  "notes": "Beta 7 - Bundled trusted CA certificates to improve secure external plugin downloads on VTi and older Enigma2 images. SSL verification remains enabled. Includes all Beta 6 improvements.",
+  "revision": 8,
+  "version": "1.0.0-beta8",
+  "notes": "Beta 8 - Fixed skin installation failing with CERTIFICATE_VERIFY_FAILED on Python 2 images: skin downloads and the online skin catalog now use the bundled CA certificates, with verified curl/wget fallback. SSL verification remains enabled. Includes all Beta 7 improvements.",
   "packages": {
     "ipk": {
-      "url": "https://raw.githubusercontent.com/opesboy/TiviMateManager/main/enigma2-plugin-extensions-tivimatemanager_1.0.0-beta7_all.ipk",
-      "sha256": "15c582b17b2be2c5b8e1cc9e925dd487a8016b6824637226363b6711a8251d1b"
+      "url": "https://raw.githubusercontent.com/opesboy/TiviMateManager/main/enigma2-plugin-extensions-tivimatemanager_1.0.0-beta8_all.ipk",
+      "sha256": "90fd4cb991635ac34e72f21c14c7765eaf0e335bfcd7c6328fb87293e6043815"
     },
     "deb": {
-      "url": "https://raw.githubusercontent.com/opesboy/TiviMateManager/main/enigma2-plugin-extensions-tivimatemanager_1.0.0-beta7_all.deb",
-      "sha256": "15c582b17b2be2c5b8e1cc9e925dd487a8016b6824637226363b6711a8251d1b"
+      "url": "https://raw.githubusercontent.com/opesboy/TiviMateManager/main/enigma2-plugin-extensions-tivimatemanager_1.0.0-beta8_all.deb",
+      "sha256": "90fd4cb991635ac34e72f21c14c7765eaf0e335bfcd7c6328fb87293e6043815"
     }
   }
 }
